@@ -8,24 +8,24 @@ const MusicToggle = () => {
 
   useEffect(() => {
     // Create audio element with your music file
-    audioRef.current = new Audio('/Muthu In Love.mp3')
-    audioRef.current.loop = true
-    audioRef.current.volume = 0.4 // 40% volume
+    const audio = new Audio('/Muthu In Love.mp3')
+    audio.loop = true
+    audio.volume = 0.4 // 40% volume
+    audioRef.current = audio
     
-    // Try to play immediately (unmuted)
-    const playPromise = audioRef.current.play()
-    
-    if (playPromise !== undefined) {
-      playPromise.catch((err) => {
-        // If autoplay is blocked, start muted and show muted icon
-        console.log('Autoplay blocked, starting muted:', err)
-        if (audioRef.current) {
-          audioRef.current.muted = true
-          audioRef.current.play()
-        }
+    // Force play unmuted
+    const playAudio = async () => {
+      try {
+        await audio.play()
+        setIsPlaying(true)
+      } catch (err) {
+        console.log('Autoplay blocked by browser, user needs to interact first:', err)
+        // If autoplay fails, wait for user interaction
         setIsPlaying(false)
-      })
+      }
     }
+    
+    playAudio()
 
     return () => {
       if (audioRef.current) {
@@ -39,12 +39,11 @@ const MusicToggle = () => {
     if (!audioRef.current) return
 
     if (isPlaying) {
-      // Mute the audio (keep playing)
-      audioRef.current.muted = true
+      // Pause the audio
+      audioRef.current.pause()
       setIsPlaying(false)
     } else {
-      // Unmute the audio (already playing)
-      audioRef.current.muted = false
+      // Play the audio
       audioRef.current.play().catch((err) => {
         console.error('Audio play failed:', err)
       })

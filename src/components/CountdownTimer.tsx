@@ -12,6 +12,13 @@ const CountdownTimer = () => {
     hasStarted: false,
   })
 
+  const [prevTime, setPrevTime] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  })
+
   useEffect(() => {
     const calculateTimeRemaining = () => {
       const now = new Date().getTime()
@@ -28,11 +35,16 @@ const CountdownTimer = () => {
         return
       }
 
-      setTimeRemaining({
+      const newTime = {
         days: Math.floor(difference / (1000 * 60 * 60 * 24)),
         hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
         minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
         seconds: Math.floor((difference % (1000 * 60)) / 1000),
+      }
+
+      setPrevTime(timeRemaining)
+      setTimeRemaining({
+        ...newTime,
         hasStarted: false,
       })
     }
@@ -43,24 +55,39 @@ const CountdownTimer = () => {
     return () => clearInterval(interval)
   }, [eventDate])
 
-  const TimeUnit = ({ value, label }: { value: number; label: string }) => (
+  const TimeUnit = ({ value, label, hasChanged }: { value: number; label: string; hasChanged: boolean }) => (
     <div className="relative flex flex-col items-center bg-gradient-to-br from-white via-gold-50/30 to-white backdrop-blur-sm rounded-2xl p-6 shadow-xl border-2 border-gold-300/40 min-w-[100px] md:min-w-[120px] overflow-hidden">
-      {/* Number with flip animation - only animates when value changes */}
-      <motion.div
-        key={value}
-        initial={{ rotateX: -90, opacity: 0 }}
-        animate={{ rotateX: 0, opacity: 1 }}
-        transition={{ duration: 0.4, ease: 'easeOut' }}
-        className="relative text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-2"
-        style={{
-          background: 'linear-gradient(135deg, #D4AF37 0%, #B8941F 50%, #D4AF37 100%)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-        }}
-      >
-        {String(value).padStart(2, '0')}
-      </motion.div>
+      {/* Number - only animates if hasChanged is true */}
+      <div className="relative text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-2">
+        {hasChanged ? (
+          <motion.span
+            key={value}
+            initial={{ rotateX: -90, opacity: 0 }}
+            animate={{ rotateX: 0, opacity: 1 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            style={{
+              background: 'linear-gradient(135deg, #D4AF37 0%, #B8941F 50%, #D4AF37 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              display: 'inline-block',
+            }}
+          >
+            {String(value).padStart(2, '0')}
+          </motion.span>
+        ) : (
+          <span
+            style={{
+              background: 'linear-gradient(135deg, #D4AF37 0%, #B8941F 50%, #D4AF37 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+          >
+            {String(value).padStart(2, '0')}
+          </span>
+        )}
+      </div>
 
       {/* Label */}
       <div className="relative text-sm md:text-base text-sage-700 uppercase tracking-wider font-semibold">
@@ -108,10 +135,26 @@ const CountdownTimer = () => {
           <>
             {/* Countdown Display */}
             <div className="flex flex-wrap justify-center gap-4 md:gap-6 mb-8">
-              <TimeUnit value={timeRemaining.days} label="Days" />
-              <TimeUnit value={timeRemaining.hours} label="Hours" />
-              <TimeUnit value={timeRemaining.minutes} label="Minutes" />
-              <TimeUnit value={timeRemaining.seconds} label="Seconds" />
+              <TimeUnit 
+                value={timeRemaining.days} 
+                label="Days" 
+                hasChanged={timeRemaining.days !== prevTime.days}
+              />
+              <TimeUnit 
+                value={timeRemaining.hours} 
+                label="Hours" 
+                hasChanged={timeRemaining.hours !== prevTime.hours}
+              />
+              <TimeUnit 
+                value={timeRemaining.minutes} 
+                label="Minutes" 
+                hasChanged={timeRemaining.minutes !== prevTime.minutes}
+              />
+              <TimeUnit 
+                value={timeRemaining.seconds} 
+                label="Seconds" 
+                hasChanged={timeRemaining.seconds !== prevTime.seconds}
+              />
             </div>
 
             {/* Subtitle */}
