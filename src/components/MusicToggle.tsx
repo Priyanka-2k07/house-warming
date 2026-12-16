@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { Volume2, VolumeX } from 'lucide-react'
 
 const MusicToggle = () => {
-  const [isPlaying, setIsPlaying] = useState(true) // Start as playing
+  const [isPlaying, setIsPlaying] = useState(false) // Start muted
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
   useEffect(() => {
@@ -11,21 +11,7 @@ const MusicToggle = () => {
     audioRef.current = new Audio('/Muthu In Love.mp3')
     audioRef.current.loop = true
     audioRef.current.volume = 0.4 // 40% volume
-
-    // Autoplay music when component mounts
-    const playAudio = async () => {
-      try {
-        await audioRef.current?.play()
-        setIsPlaying(true)
-      } catch (err) {
-        // Browser may block autoplay, user needs to interact first
-        console.log('Autoplay prevented, user interaction needed:', err)
-        setIsPlaying(false)
-      }
-    }
-
-    // Small delay to ensure page is loaded
-    setTimeout(playAudio, 500)
+    // Don't autoplay - let user click to play
 
     return () => {
       if (audioRef.current) {

@@ -3,8 +3,8 @@ import { MapPin, Navigation } from 'lucide-react'
 
 const VenueSection = () => {
   const handleOpenMaps = () => {
-    // Use properly encoded Google Maps directions URL
-    const directionsUrl = 'https://www.google.com/maps/dir/?api=1&destination=580%20Nethaji%20Nagar%2C%20Valudhareddy%2C%20Villupuram%2C%20Tamil%20Nadu%2C%20India'
+    // Use the new Google Maps short URL
+    const directionsUrl = 'https://maps.app.goo.gl/PXWRaK1iJBgfDyMu7'
     
     // Try to open in Maps app on mobile, otherwise browser
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
@@ -123,29 +123,54 @@ const VenueSection = () => {
               ))}
             </svg>
 
-            <h3 className="text-2xl font-serif font-semibold text-center text-ivory-100 relative z-10">
-              Our New Home
+            <h3 className="text-3xl md:text-4xl font-sans font-bold text-center text-gold-400 relative z-10 tracking-wide">
+              Venue Location
             </h3>
           </div>
 
-          {/* Address */}
-          <div className="p-12 md:p-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 }}
-              className="text-center mb-10"
-            >
-              <p className="text-2xl md:text-3xl font-serif text-ivory-100 leading-relaxed">
-                580 Nethaji Nagar,
-                <br />
-                Valudhareddy,
-                <br />
-                Villupuram.
-              </p>
-              <p className="text-sage-300 mt-4 text-lg">Tamil Nadu, India</p>
-            </motion.div>
+          {/* Address and QR Code */}
+          <div className="p-8 md:p-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              {/* Left Side - Address */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5 }}
+                className="text-left md:pr-8"
+              >
+                <p className="text-xl md:text-2xl lg:text-3xl font-sans text-ivory-100 leading-relaxed font-medium">
+                  580 Nethaji Nagar,
+                  <br />
+                  Valudhareddy,
+                  <br />
+                  Villupuram.
+                </p>
+                <p className="text-sage-300 mt-4 text-base md:text-lg font-sans">Tamil Nadu, India</p>
+              </motion.div>
+
+              {/* Right Side - QR Code */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.6 }}
+                className="flex justify-center md:justify-end"
+              >
+                <div className="relative">
+                  {/* QR Code Frame */}
+                  <div className="p-4 bg-white rounded-xl shadow-2xl">
+                    <img
+                      src="/Home Address.png"
+                      alt="Location QR Code"
+                      className="w-40 h-40 md:w-48 md:h-48"
+                    />
+                  </div>
+                  {/* QR Code Label */}
+                  <p className="text-center mt-3 text-sage-300 text-sm font-sans">Scan for directions</p>
+                </div>
+              </motion.div>
+            </div>
 
             {/* Google Maps Button */}
             <motion.div
