@@ -44,12 +44,7 @@ const CountdownTimer = () => {
   }, [eventDate])
 
   const TimeUnit = ({ value, label }: { value: number; label: string }) => (
-    <motion.div
-      initial={{ scale: 0.8, opacity: 0 }}
-      whileInView={{ scale: 1, opacity: 1 }}
-      viewport={{ once: true }}
-      className="relative flex flex-col items-center bg-gradient-to-br from-white via-gold-50/30 to-white backdrop-blur-sm rounded-2xl p-6 shadow-xl border-2 border-gold-300/40 min-w-[100px] md:min-w-[120px] overflow-hidden"
-    >
+    <div className="relative flex flex-col items-center bg-gradient-to-br from-white via-gold-50/30 to-white backdrop-blur-sm rounded-2xl p-6 shadow-xl border-2 border-gold-300/40 min-w-[100px] md:min-w-[120px] overflow-hidden">
       {/* Number with flip animation - only animates when value changes */}
       <motion.div
         key={value}
@@ -71,7 +66,7 @@ const CountdownTimer = () => {
       <div className="relative text-sm md:text-base text-sage-700 uppercase tracking-wider font-semibold">
         {label}
       </div>
-    </motion.div>
+    </div>
   )
 
   return (

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { Volume2, VolumeX } from 'lucide-react'
 
 const MusicToggle = () => {
-  const [isPlaying, setIsPlaying] = useState(false) // Start muted
+  const [isPlaying, setIsPlaying] = useState(true) // Start playing by default
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
   useEffect(() => {
@@ -11,12 +11,21 @@ const MusicToggle = () => {
     audioRef.current = new Audio('/Muthu In Love.mp3')
     audioRef.current.loop = true
     audioRef.current.volume = 0.4 // 40% volume
-    audioRef.current.muted = true // Start muted for autoplay compatibility
     
-    // Start playing immediately (muted)
-    audioRef.current.play().catch((err) => {
-      console.error('Audio autoplay failed:', err)
-    })
+    // Try to play immediately (unmuted)
+    const playPromise = audioRef.current.play()
+    
+    if (playPromise !== undefined) {
+      playPromise.catch((err) => {
+        // If autoplay is blocked, start muted and show muted icon
+        console.log('Autoplay blocked, starting muted:', err)
+        if (audioRef.current) {
+          audioRef.current.muted = true
+          audioRef.current.play()
+        }
+        setIsPlaying(false)
+      })
+    }
 
     return () => {
       if (audioRef.current) {
