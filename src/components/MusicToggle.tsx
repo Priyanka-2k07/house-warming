@@ -11,7 +11,12 @@ const MusicToggle = () => {
     audioRef.current = new Audio('/Muthu In Love.mp3')
     audioRef.current.loop = true
     audioRef.current.volume = 0.4 // 40% volume
-    // Don't autoplay - let user click to play
+    audioRef.current.muted = true // Start muted for autoplay compatibility
+    
+    // Start playing immediately (muted)
+    audioRef.current.play().catch((err) => {
+      console.error('Audio autoplay failed:', err)
+    })
 
     return () => {
       if (audioRef.current) {
@@ -25,9 +30,12 @@ const MusicToggle = () => {
     if (!audioRef.current) return
 
     if (isPlaying) {
-      audioRef.current.pause()
+      // Mute the audio (keep playing)
+      audioRef.current.muted = true
       setIsPlaying(false)
     } else {
+      // Unmute the audio (already playing)
+      audioRef.current.muted = false
       audioRef.current.play().catch((err) => {
         console.error('Audio play failed:', err)
       })

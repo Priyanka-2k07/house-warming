@@ -128,34 +128,30 @@ const VenueSection = () => {
             </h3>
           </div>
 
-          {/* Address and QR Code */}
+          {/* Address and QR Code - Centered Layout */}
           <div className="p-8 md:p-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              {/* Left Side - Address */}
+            <div className="flex flex-col items-center gap-6">
+              {/* Address - Centered */}
               <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.5 }}
-                className="text-left md:pr-8"
+                className="text-center max-w-2xl"
               >
                 <p className="text-xl md:text-2xl lg:text-3xl font-sans text-ivory-100 leading-relaxed font-medium">
-                  580 Nethaji Nagar,
-                  <br />
-                  Valudhareddy,
-                  <br />
-                  Villupuram.
+                  580 Nethaji Nagar, Valudhareddy,<br />
+                  Villupuram, Tamil Nadu, India
                 </p>
-                <p className="text-sage-300 mt-4 text-base md:text-lg font-sans">Tamil Nadu, India</p>
               </motion.div>
 
-              {/* Right Side - QR Code */}
+              {/* QR Code - Below Address */}
               <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.6 }}
-                className="flex justify-center md:justify-end"
+                className="flex justify-center"
               >
                 <div className="relative">
                   {/* QR Code Frame */}

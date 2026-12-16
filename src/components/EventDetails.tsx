@@ -208,14 +208,18 @@ const EventDetails = () => {
                   TIME
                 </h3>
 
-                <motion.p
-                  className="text-4xl md:text-5xl font-serif font-bold text-ivory-100 mb-3"
+                <motion.div
+                  className="text-ivory-100 mb-3 font-serif"
                   initial={{ scale: 0.9 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true }}
                 >
-                  4:30 AM – 6:00 AM
-                </motion.p>
+                  <span className="text-4xl md:text-5xl font-bold">4:30</span>
+                  <span className="text-2xl md:text-3xl font-semibold ml-1">AM</span>
+                  <span className="text-3xl md:text-4xl font-bold mx-2">–</span>
+                  <span className="text-4xl md:text-5xl font-bold">6:00</span>
+                  <span className="text-2xl md:text-3xl font-semibold ml-1">AM</span>
+                </motion.div>
 
                 <p className="text-sage-300 text-lg">Early Morning Muhurtham</p>
               </div>
