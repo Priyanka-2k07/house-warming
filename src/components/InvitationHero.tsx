@@ -59,22 +59,22 @@ const InvitationHero = () => {
       ))}
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Grid Layout: Side-by-side on all screens */}
-        <div className="grid grid-cols-[1fr,0.6fr] md:grid-cols-[1fr,0.7fr] lg:grid-cols-[1.2fr,0.8fr] gap-4 sm:gap-6 md:gap-12 lg:gap-20 items-start lg:items-center">
+        {/* Grid Layout: Stacked on mobile (image below text), side-by-side on desktop */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr,0.8fr] gap-8 md:gap-12 lg:gap-20 items-center">
           
-          {/* LEFT SIDE - Text Content */}
+          {/* LEFT SIDE - Text Content (centered on mobile) */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.3 }}
-            className="text-left order-1 pr-2 sm:pr-4 lg:pr-8"
+            className="text-center lg:text-left order-1 px-4 sm:px-6 lg:px-0"
           >
             {/* Top Ornamental Border */}
             <motion.svg
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ duration: 1.5, delay: 0.5, ease: [0.6, 0.05, 0.01, 0.9] }}
-              className="w-full max-w-xs sm:max-w-sm md:max-w-md mx-auto lg:mx-0 mb-4 sm:mb-6 md:mb-8"
+              className="w-full max-w-sm md:max-w-md mx-auto mb-6 md:mb-8"
               viewBox="0 0 400 40"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -105,7 +105,7 @@ const InvitationHero = () => {
               className="mb-6"
             >
               <motion.h1
-                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-serif font-bold mb-3 md:mb-4 tracking-wide text-gold-400"
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-serif font-bold mb-4 tracking-wide text-gold-400"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1, delay: 1 }}
@@ -119,36 +119,36 @@ const InvitationHero = () => {
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ duration: 1, delay: 2.2, ease: 'easeOut' }}
-              className="flex items-center justify-start gap-2 md:gap-3 lg:gap-4 mb-4 sm:mb-6 md:mb-8"
+              className="flex items-center justify-center gap-4 mb-8"
             >
-              <div className="w-8 sm:w-12 md:w-16 h-px bg-gradient-to-r from-transparent to-gold-500" />
+              <div className="w-16 h-px bg-gradient-to-r from-transparent to-gold-500" />
               <motion.div animate={{ rotate: [0, 180, 360] }} transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" className="text-gold-500 sm:w-5 sm:h-5 md:w-6 md:h-6">
+                <svg width="24" height="24" viewBox="0 0 24 24" className="text-gold-500">
                   <circle cx="12" cy="12" r="2" fill="currentColor" />
                   <path d="M12,4 L12,8 M12,16 L12,20 M4,12 L8,12 M16,12 L20,12 M6,6 L9,9 M15,15 L18,18 M18,6 L15,9 M9,15 L6,18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
               </motion.div>
-              <div className="w-8 sm:w-12 md:w-16 h-px bg-gradient-to-l from-transparent to-gold-500" />
+              <div className="w-16 h-px bg-gradient-to-l from-transparent to-gold-500" />
             </motion.div>
 
-            {/* Invitation Message - Tamil */}
+            {/* Invitation Message - Tamil - Centered on Mobile */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1.2, delay: 2.5 }}
-              className="mb-6 md:mb-8 lg:mb-10 space-y-2 sm:space-y-3 md:space-y-4"
+              className="mb-10 space-y-4 max-w-2xl mx-auto"
             >
               {/* First Paragraph */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 2.7 }}
-                className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-ivory-100 leading-relaxed md:leading-loose font-light space-y-1 sm:space-y-2 md:space-y-3"
+                className="text-base md:text-lg lg:text-xl text-ivory-100 leading-relaxed md:leading-loose font-light space-y-2"
               >
-                <p className="mb-1">இறைவனின் திருவருளுடனும், பெரியோர்களின் ஆசியுடனும்,</p>
-                <p className="mb-1">எங்கள் புதிய இல்லத்தின் மங்களகரமான கிரகப்பிரவேச விழாவிற்கு,</p>
-                <p className="mb-1">தங்களையும் தங்கள் குடும்பத்தினரையும்</p>
-                <p className="mb-2 md:mb-3">அன்புடன் அழைக்கிறோம்.</p>
+                <p className="mb-2">இறைவனின் திருவருளுடனும், பெரியோர்களின் ஆசியுடனும்,</p>
+                <p className="mb-2">எங்கள் புதிய இல்லத்தின் மங்களகரமான கிரகப்பிரவேச விழாவிற்கு,</p>
+                <p className="mb-2">தங்களையும் தங்கள் குடும்பத்தினரையும்</p>
+                <p className="mb-4">அன்புடன் அழைக்கிறோம்.</p>
               </motion.div>
 
               {/* Second Paragraph */}
@@ -156,9 +156,9 @@ const InvitationHero = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 3.5 }}
-                className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-ivory-100 leading-relaxed md:leading-loose font-light space-y-1 sm:space-y-2 md:space-y-3 pt-2 md:pt-3 lg:pt-4"
+                className="text-base md:text-lg lg:text-xl text-ivory-100 leading-relaxed md:leading-loose font-light space-y-2 pt-4"
               >
-                <p className="mb-1">தங்களின் வருகையும், வாழ்த்துகளும், ஆசியும்</p>
+                <p className="mb-2">தங்களின் வருகையும், வாழ்த்துகளும், ஆசியும்</p>
                 <p>எங்கள் இல்லத்தின் மகிழ்ச்சியை மேலும் சிறப்பாக்கும்.</p>
               </motion.div>
             </motion.div>
@@ -168,7 +168,7 @@ const InvitationHero = () => {
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ duration: 1.5, delay: 4.2 }}
-              className="w-full max-w-md"
+              className="w-full max-w-sm md:max-w-md mx-auto"
               viewBox="0 0 400 40"
               fill="none"
             >
@@ -180,12 +180,12 @@ const InvitationHero = () => {
             </motion.svg>
           </motion.div>
 
-          {/* RIGHT SIDE - Portrait Home Image - Always on Right */}
+          {/* RIGHT SIDE - Portrait Home Image (Below text on mobile) */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
-            className="relative order-2 w-full"
+            className="relative order-2 w-full max-w-sm md:max-w-md mx-auto lg:mx-0"
           >
             {/* Corner Ornaments Only - No Border */}
             <svg className="absolute -top-3 -left-3 w-10 h-10 text-gold-500 opacity-60 z-10" viewBox="0 0 48 48">
@@ -209,12 +209,12 @@ const InvitationHero = () => {
               className="relative rounded-lg overflow-hidden shadow-2xl"
               style={{ boxShadow: '0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,175,55,0.2)' }}
             >
-              {/* Your Home Image - Portrait Optimized - Responsive */}
+              {/* Your Home Image - Responsive Size */}
               <img
                 src="/HomeImage.jpeg"
                 alt="Our New Home"
                 className="w-full h-auto object-cover rounded-lg"
-                style={{ maxHeight: '400px', minHeight: '250px' }}
+                style={{ maxHeight: '600px', minHeight: '350px' }}
                 onError={(e) => {
                   // Try alternative paths
                   const img = e.currentTarget as HTMLImageElement;
