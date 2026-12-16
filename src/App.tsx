@@ -1,6 +1,3 @@
-import { useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
-import AnimatedEnvelope from './components/AnimatedEnvelope'
 import InvitationHero from './components/InvitationHero'
 import EventDetails from './components/EventDetails'
 import CountdownTimer from './components/CountdownTimer'
@@ -19,58 +16,35 @@ import AnimatedKolam from './components/AnimatedKolam'
 import TempleSilhouette from './components/TempleSilhouette'
 
 function App() {
-  const [isEnvelopeOpened, setIsEnvelopeOpened] = useState(false)
-  const [showContent, setShowContent] = useState(false)
-
-  const handleEnvelopeOpen = () => {
-    setIsEnvelopeOpened(true)
-    // Show content after envelope animation completes
-    setTimeout(() => {
-      setShowContent(true)
-    }, 2000)
-  }
-
   return (
     <div className="min-h-screen relative overflow-x-hidden bg-sage-900">
-      {/* Animated Opening */}
-      <AnimatePresence>
-        {!isEnvelopeOpened && (
-          <AnimatedEnvelope onOpen={handleEnvelopeOpen} />
-        )}
-      </AnimatePresence>
+      {/* Deepest Background Layers */}
+      <TempleSilhouette />
+      <AnimatedKolam />
+      <TraditionalWatermarks />
+      
+      {/* Traditional South Indian Decorations */}
+      <TraditionalDecorations />
+      <PeacockDecoration />
+      
+      {/* Mid-layer Decorative Animations */}
+      <FlyingBirds />
+      <FallingPetals />
+      <GoldenSparkles />
 
-      {/* Main Content */}
-      {showContent && (
-        <>
-          {/* Deepest Background Layers */}
-          <TempleSilhouette />
-          <AnimatedKolam />
-          <TraditionalWatermarks />
-          
-          {/* Traditional South Indian Decorations */}
-          <TraditionalDecorations />
-          <PeacockDecoration />
-          
-          {/* Mid-layer Decorative Animations */}
-          <FlyingBirds />
-          <FallingPetals />
-          <GoldenSparkles />
+      {/* Fixed Controls */}
+      <MusicToggle />
+      <BackToTop />
 
-          {/* Fixed Controls */}
-          <MusicToggle />
-          <BackToTop />
-
-          {/* Invitation Sections */}
-          <main className="relative z-10">
-            <InvitationHero />
-            <EventDetails />
-            <CountdownTimer />
-            <VenueSection />
-            <ShareButtons />
-            <FamilyClosing />
-          </main>
-        </>
-      )}
+      {/* Invitation Sections */}
+      <main className="relative z-10">
+        <InvitationHero />
+        <EventDetails />
+        <CountdownTimer />
+        <VenueSection />
+        <ShareButtons />
+        <FamilyClosing />
+      </main>
     </div>
   )
 }

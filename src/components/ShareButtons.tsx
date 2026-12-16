@@ -32,7 +32,7 @@ View invitation: ${window.location.href}`
 
   return (
     <section
-      className="py-24 px-4 relative overflow-hidden"
+      className="py-16 md:py-24 px-4 sm:px-6 relative overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, #2b312c 0%, #3c483d 50%, #4a594c 100%)',
       }}

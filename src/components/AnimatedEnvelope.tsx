@@ -388,7 +388,7 @@ const AnimatedEnvelope = ({ onOpen }: AnimatedEnvelopeProps) => {
                   whileHover={{ scale: 1.05, boxShadow: '0 10px 40px rgba(212,175,55,0.4)' }}
                   whileTap={{ scale: 0.95 }}
                   onClick={handleOpen}
-                  className="relative px-10 py-4 bg-gradient-to-r from-gold-500 via-gold-600 to-gold-500 text-white font-serif font-semibold text-lg rounded-full shadow-xl overflow-hidden group"
+                  className="relative px-6 sm:px-8 md:px-10 py-3 sm:py-4 bg-gradient-to-r from-gold-500 via-gold-600 to-gold-500 text-white font-serif font-semibold text-base sm:text-lg rounded-full shadow-xl overflow-hidden group"
                 >
                   <motion.span
                     className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
