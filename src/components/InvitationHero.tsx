@@ -105,8 +105,7 @@ const InvitationHero = () => {
               className="mb-6"
             >
               <motion.h1
-                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif font-bold mb-4 tracking-wide text-gold-400 overflow-x-auto"
-                style={{ whiteSpace: 'nowrap' }}
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif font-bold mb-4 tracking-wide text-gold-400"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1, delay: 1 }}
