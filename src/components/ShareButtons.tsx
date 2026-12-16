@@ -70,22 +70,11 @@ View invitation: ${window.location.href}`
             transition={{ type: 'spring', stiffness: 200 }}
             className="inline-block mb-6"
           >
-            <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-            >
-              <Share2 className="w-12 h-12 text-gold-400" strokeWidth={1.5} />
-            </motion.div>
+            <Share2 className="w-12 h-12 text-gold-400" strokeWidth={1.5} />
           </motion.div>
 
           <h2
-            className="text-3xl md:text-5xl font-serif font-bold mb-4 tracking-wide"
-            style={{
-              background: 'linear-gradient(135deg, #D4AF37 0%, #F5E6D3 50%, #D4AF37 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
+            className="text-3xl md:text-5xl font-serif font-bold mb-4 tracking-wide px-4 text-gold-400"
           >
             Share the Joy
           </h2>

@@ -58,187 +58,204 @@ const InvitationHero = () => {
         />
       ))}
 
-      <div className="relative z-10 max-w-5xl mx-auto text-center">
-        {/* Top Ornamental Border */}
-        <motion.svg
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 1.5, delay: 0.3, ease: [0.6, 0.05, 0.01, 0.9] }}
-          className="w-full max-w-md mx-auto mb-12"
-          viewBox="0 0 400 40"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M0,20 L80,20 M320,20 L400,20"
-            stroke="#D4AF37"
-            strokeWidth="1"
-            opacity="0.6"
-          />
-          <circle cx="100" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
-          <circle cx="300" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
-          <path
-            d="M120,20 Q140,10 160,20 Q180,30 200,20 Q220,10 240,20 Q260,30 280,20"
-            stroke="#D4AF37"
-            strokeWidth="1.5"
-            fill="none"
-            opacity="0.7"
-          />
-          <circle cx="200" cy="20" r="5" fill="#D4AF37" opacity="0.9" />
-          <path
-            d="M190,20 L195,15 L200,20 L205,15 L210,20"
-            stroke="#D4AF37"
-            strokeWidth="1"
-            fill="none"
-            opacity="0.6"
-          />
-        </motion.svg>
-
-        {/* Main Title with Staggered Animation */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.6, ease: [0.6, 0.05, 0.01, 0.9] }}
-          className="mb-8"
-        >
-          <motion.h1
-            className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-4 tracking-wide"
-            style={{
-              background: 'linear-gradient(135deg, #D4AF37 0%, #F5E6D3 50%, #D4AF37 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-              textShadow: '0 0 40px rgba(212,175,55,0.3)',
-            }}
-          >
-            {['H', 'O', 'U', 'S', 'E', 'W', 'A', 'R', 'M', 'I', 'N', 'G'].map((letter, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.8 + i * 0.05,
-                  ease: 'easeOut',
-                }}
-                className="inline-block"
-              >
-                {letter}
-              </motion.span>
-            ))}
-            <br />
-            {['C', 'E', 'R', 'E', 'M', 'O', 'N', 'Y'].map((letter, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 1.5 + i * 0.05,
-                  ease: 'easeOut',
-                }}
-                className="inline-block"
-              >
-                {letter}
-              </motion.span>
-            ))}
-          </motion.h1>
-        </motion.div>
-
-        {/* Decorative Divider */}
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 1, delay: 2, ease: 'easeOut' }}
-          className="flex items-center justify-center gap-4 mb-12"
-        >
-          <div className="w-16 h-px bg-gradient-to-r from-transparent to-gold-500" />
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 lg:px-8">
+        {/* Grid Layout: Text Left, Image Right - Optimized for Portrait Image */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr,0.8fr] gap-12 lg:gap-20 items-start lg:items-center">
+          
+          {/* LEFT SIDE - Text Content with more spacing */}
           <motion.div
-            animate={{ rotate: [0, 180, 360] }}
-            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="text-left order-1 lg:order-1 pr-0 lg:pr-8"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" className="text-gold-500">
-              <circle cx="12" cy="12" r="2" fill="currentColor" />
+            {/* Top Ornamental Border */}
+            <motion.svg
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 1.5, delay: 0.5, ease: [0.6, 0.05, 0.01, 0.9] }}
+              className="w-full max-w-md mb-8"
+              viewBox="0 0 400 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <path
-                d="M12,4 L12,8 M12,16 L12,20 M4,12 L8,12 M16,12 L20,12 M6,6 L9,9 M15,15 L18,18 M18,6 L15,9 M9,15 L6,18"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
+                d="M0,20 L80,20 M320,20 L400,20"
+                stroke="#D4AF37"
+                strokeWidth="1"
+                opacity="0.6"
               />
-            </svg>
-          </motion.div>
-          <div className="w-16 h-px bg-gradient-to-l from-transparent to-gold-500" />
-        </motion.div>
+              <circle cx="100" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
+              <circle cx="300" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
+              <path
+                d="M120,20 Q140,10 160,20 Q180,30 200,20 Q220,10 240,20 Q260,30 280,20"
+                stroke="#D4AF37"
+                strokeWidth="1.5"
+                fill="none"
+                opacity="0.7"
+              />
+              <circle cx="200" cy="20" r="5" fill="#D4AF37" opacity="0.9" />
+            </motion.svg>
 
-        {/* Invitation Message with Elegant Reveal */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 2.3 }}
-          className="max-w-3xl mx-auto mb-16 px-4"
-        >
-          <motion.p
-            className="text-lg md:text-xl lg:text-2xl text-ivory-100 leading-relaxed font-light tracking-wide"
-            style={{ textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}
-          >
-            {[
-              'With the blessings of the Almighty and our elders,',
-              'we joyfully invite you and your family to grace',
-              'the auspicious occasion of our new home.',
-              'Your presence and blessings will make',
-              'our celebration even more special.',
-            ].map((line, i) => (
-              <motion.span
-                key={i}
+            {/* Main Title - Tamil */}
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.8 }}
+              className="mb-6"
+            >
+              <motion.h1
+                className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif font-bold mb-4 tracking-wide whitespace-nowrap text-gold-400"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, delay: 1 }}
+              >
+                புதுமனை புகுவிழா
+              </motion.h1>
+            </motion.div>
+
+            {/* Decorative Divider */}
+            <motion.div
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 1, delay: 2.2, ease: 'easeOut' }}
+              className="flex items-center gap-4 mb-8"
+            >
+              <div className="w-16 h-px bg-gradient-to-r from-transparent to-gold-500" />
+              <motion.div animate={{ rotate: [0, 180, 360] }} transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}>
+                <svg width="24" height="24" viewBox="0 0 24 24" className="text-gold-500">
+                  <circle cx="12" cy="12" r="2" fill="currentColor" />
+                  <path d="M12,4 L12,8 M12,16 L12,20 M4,12 L8,12 M16,12 L20,12 M6,6 L9,9 M15,15 L18,18 M18,6 L15,9 M9,15 L6,18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                </svg>
+              </motion.div>
+              <div className="w-16 h-px bg-gradient-to-l from-transparent to-gold-500" />
+            </motion.div>
+
+            {/* Invitation Message - Tamil */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.2, delay: 2.5 }}
+              className="mb-10 space-y-4"
+            >
+              {/* First Paragraph */}
+              <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{
-                  duration: 0.8,
-                  delay: 2.5 + i * 0.3,
-                  ease: 'easeOut',
-                }}
-                className="block mb-2"
+                transition={{ duration: 0.8, delay: 2.7 }}
+                className="text-base md:text-lg lg:text-xl text-ivory-100 leading-loose font-light space-y-3"
               >
-                {line}
-              </motion.span>
-            ))}
-          </motion.p>
-        </motion.div>
+                <p className="mb-2">இறைவனின் திருவருளுடனும், பெரியோர்களின் ஆசியுடனும்,</p>
+                <p className="mb-2">எங்கள் புதிய இல்லத்தின் மங்களகரமான கிரகப்பிரவேச விழாவிற்கு,</p>
+                <p className="mb-2">தங்களையும் தங்கள் குடும்பத்தினரையும்</p>
+                <p className="mb-4">அன்புடன் அழைக்கிறோம்.</p>
+              </motion.div>
 
-        {/* Bottom Ornamental Border */}
-        <motion.svg
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 1.5, delay: 4, ease: [0.6, 0.05, 0.01, 0.9] }}
-          className="w-full max-w-md mx-auto"
-          viewBox="0 0 400 40"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M0,20 L80,20 M320,20 L400,20"
-            stroke="#D4AF37"
-            strokeWidth="1"
-            opacity="0.6"
-          />
-          <circle cx="100" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
-          <circle cx="300" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
-          <path
-            d="M120,20 Q140,10 160,20 Q180,30 200,20 Q220,10 240,20 Q260,30 280,20"
-            stroke="#D4AF37"
-            strokeWidth="1.5"
-            fill="none"
-            opacity="0.7"
-          />
-          <circle cx="200" cy="20" r="5" fill="#D4AF37" opacity="0.9" />
-        </motion.svg>
+              {/* Second Paragraph */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 3.5 }}
+                className="text-base md:text-lg lg:text-xl text-ivory-100 leading-loose font-light space-y-3 pt-4"
+              >
+                <p className="mb-2">தங்களின் வருகையும், வாழ்த்துகளும், ஆசியும்</p>
+                <p>எங்கள் இல்லத்தின் மகிழ்ச்சியை மேலும் சிறப்பாக்கும்.</p>
+              </motion.div>
+            </motion.div>
 
-        {/* Scroll Indicator */}
+            {/* Bottom Ornamental Border */}
+            <motion.svg
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 1.5, delay: 4.2 }}
+              className="w-full max-w-md"
+              viewBox="0 0 400 40"
+              fill="none"
+            >
+              <path d="M0,20 L80,20 M320,20 L400,20" stroke="#D4AF37" strokeWidth="1" opacity="0.6" />
+              <circle cx="100" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
+              <circle cx="300" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
+              <path d="M120,20 Q140,10 160,20 Q180,30 200,20 Q220,10 240,20 Q260,30 280,20" stroke="#D4AF37" strokeWidth="1.5" fill="none" opacity="0.7" />
+              <circle cx="200" cy="20" r="5" fill="#D4AF37" opacity="0.9" />
+            </motion.svg>
+          </motion.div>
+
+          {/* RIGHT SIDE - Portrait Home Image - Larger Size */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.5 }}
+            className="relative order-2 lg:order-2 w-full max-w-md mx-auto lg:mx-0"
+          >
+            {/* Corner Ornaments Only - No Border */}
+            <svg className="absolute -top-3 -left-3 w-10 h-10 text-gold-500 opacity-60 z-10" viewBox="0 0 48 48">
+              <path d="M0,0 L24,0 M0,0 L0,24 M0,0 L12,12" stroke="currentColor" strokeWidth="2" />
+            </svg>
+            <svg className="absolute -top-3 -right-3 w-10 h-10 text-gold-500 opacity-60 z-10" viewBox="0 0 48 48">
+              <path d="M48,0 L24,0 M48,0 L48,24 M48,0 L36,12" stroke="currentColor" strokeWidth="2" />
+            </svg>
+            <svg className="absolute -bottom-3 -left-3 w-10 h-10 text-gold-500 opacity-60 z-10" viewBox="0 0 48 48">
+              <path d="M0,48 L24,48 M0,48 L0,24 M0,48 L12,36" stroke="currentColor" strokeWidth="2" />
+            </svg>
+            <svg className="absolute -bottom-3 -right-3 w-10 h-10 text-gold-500 opacity-60 z-10" viewBox="0 0 48 48">
+              <path d="M48,48 L24,48 M48,48 L48,24 M48,48 L36,36" stroke="currentColor" strokeWidth="2" />
+            </svg>
+
+            {/* Image Container - Maximized Size */}
+            <motion.div
+              initial={{ scale: 0.95 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1, delay: 1 }}
+              className="relative rounded-lg overflow-hidden shadow-2xl"
+              style={{ boxShadow: '0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,175,55,0.2)' }}
+            >
+              {/* Your Home Image - Portrait Optimized - Full Size */}
+              <img
+                src="/HomeImage.jpeg"
+                alt="Our New Home"
+                className="w-full h-auto object-cover rounded-lg"
+                style={{ maxHeight: '750px', minHeight: '450px' }}
+                onError={(e) => {
+                  // Try alternative paths
+                  const img = e.currentTarget as HTMLImageElement;
+                  if (img.src.includes('/HomeImage.jpeg')) {
+                    img.src = '/Assests/HomeImage.jpeg';
+                  } else if (img.src.includes('/Assests/HomeImage.jpeg')) {
+                    img.src = '/home-image.jpg';
+                  } else {
+                    img.style.display = 'none';
+                    if (img.nextElementSibling) {
+                      (img.nextElementSibling as HTMLElement).classList.remove('hidden');
+                    }
+                  }
+                }}
+              />
+              
+              {/* Placeholder if image doesn't exist yet */}
+              <div className="hidden w-full aspect-[4/3] bg-gradient-to-br from-sage-700 to-sage-900 rounded-lg flex items-center justify-center">
+                <div className="text-center p-8">
+                  <svg className="w-24 h-24 mx-auto mb-4 text-gold-500 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                  </svg>
+                  <p className="text-ivory-200 text-lg font-serif mb-2">Your Home Image</p>
+                  <p className="text-sage-300 text-sm mb-1">Place HomeImage.jpeg in:</p>
+                  <p className="text-sage-300 text-xs font-mono">public/HomeImage.jpeg</p>
+                  <p className="text-sage-300 text-xs font-mono">or public/Assests/HomeImage.jpeg</p>
+                </div>
+              </div>
+
+              {/* Image Overlay Effect */}
+              <div className="absolute inset-0 bg-gradient-to-t from-sage-900/40 via-transparent to-transparent pointer-events-none" />
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Scroll Indicator - Centered Below */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 4.5, duration: 1 }}
-          className="mt-16"
+          className="text-center mt-16"
         >
           <motion.div
             animate={{ y: [0, 15, 0] }}

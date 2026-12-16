@@ -9,10 +9,16 @@ interface AnimatedEnvelopeProps {
 const AnimatedEnvelope = ({ onOpen }: AnimatedEnvelopeProps) => {
   const [isOpening, setIsOpening] = useState(false)
   const [sealBroken, setSealBroken] = useState(false)
+  const [showParticles, setShowParticles] = useState(false)
 
   const handleOpen = () => {
     setIsOpening(true)
     setSealBroken(true)
+    
+    // Trigger particle burst
+    setTimeout(() => {
+      setShowParticles(true)
+    }, 800)
     
     // Complete opening sequence
     setTimeout(() => {
@@ -24,7 +30,11 @@ const AnimatedEnvelope = ({ onOpen }: AnimatedEnvelopeProps) => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 1 } }}
+      exit={{ 
+        opacity: 0,
+        scale: 1.2,
+        transition: { duration: 1.5, ease: 'easeInOut' }
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
       style={{
         background: 'linear-gradient(135deg, #2b312c 0%, #3c483d 25%, #4a594c 50%, #5f7261 75%, #7d8f7d 100%)',
@@ -80,6 +90,53 @@ const AnimatedEnvelope = ({ onOpen }: AnimatedEnvelopeProps) => {
         />
       ))}
 
+      {/* Burst Particles - Exploding Confetti */}
+      <AnimatePresence>
+        {showParticles && [...Array(50)].map((_, i) => {
+          const angle = (i * 360) / 50
+          const radius = 150 + Math.random() * 400
+          const rad = (angle * Math.PI) / 180
+          const targetX = Math.cos(rad) * radius
+          const targetY = Math.sin(rad) * radius
+          const colors = ['#D4AF37', '#F5E6D3', '#B8941F', '#FFD700', '#FFA500']
+          const color = colors[Math.floor(Math.random() * colors.length)]
+          
+          return (
+            <motion.div
+              key={`burst-${i}`}
+              className="absolute rounded-full"
+              style={{
+                width: `${4 + Math.random() * 8}px`,
+                height: `${4 + Math.random() * 8}px`,
+                backgroundColor: color,
+                left: '50%',
+                top: '50%',
+              }}
+              initial={{
+                x: 0,
+                y: 0,
+                scale: 0,
+                opacity: 1,
+              }}
+              animate={{
+                x: targetX,
+                y: targetY,
+                scale: [0, 1, 0.5],
+                opacity: [1, 1, 0],
+                rotate: Math.random() * 720,
+              }}
+              exit={{
+                opacity: 0,
+              }}
+              transition={{
+                duration: 1.5 + Math.random() * 0.5,
+                ease: 'easeOut',
+              }}
+            />
+          )
+        })}
+      </AnimatePresence>
+
       <div className="relative z-10 flex flex-col items-center px-4">
         {/* Luxurious Envelope */}
         <motion.div
@@ -92,14 +149,27 @@ const AnimatedEnvelope = ({ onOpen }: AnimatedEnvelopeProps) => {
           {/* Atmospheric Glow */}
           <motion.div
             className="absolute -inset-20 blur-3xl opacity-50"
-            animate={{
+            animate={isOpening ? {
+              scale: [1, 3, 5],
+              opacity: [0.5, 1, 0],
+            } : {
               background: [
                 'radial-gradient(circle, rgba(212,175,55,0.3) 0%, transparent 70%)',
                 'radial-gradient(circle, rgba(212,175,55,0.5) 0%, transparent 70%)',
                 'radial-gradient(circle, rgba(212,175,55,0.3) 0%, transparent 70%)',
               ],
             }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+            transition={isOpening ? {
+              duration: 2,
+              ease: 'easeOut',
+            } : {
+              duration: 3,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            style={{
+              background: 'radial-gradient(circle, rgba(212,175,55,0.5) 0%, transparent 70%)',
+            }}
           />
 
           {/* Envelope Body */}
@@ -111,15 +181,16 @@ const AnimatedEnvelope = ({ onOpen }: AnimatedEnvelopeProps) => {
               transformStyle: 'preserve-3d',
             }}
             animate={isOpening ? {
-              rotateX: [0, 5, 0],
-              y: [0, -20, -50],
-              scale: [1, 1.05, 1.2],
+              scale: [1, 2, 5],
+              rotate: [0, 10, 30],
+              opacity: [1, 0.8, 0],
             } : {
               y: [0, -10, 0],
             }}
             transition={isOpening ? {
               duration: 2,
-              ease: 'easeOut',
+              ease: [0.6, 0.01, 0.05, 0.9],
+              times: [0, 0.5, 1],
             } : {
               duration: 4,
               repeat: Infinity,
@@ -228,17 +299,46 @@ const AnimatedEnvelope = ({ onOpen }: AnimatedEnvelopeProps) => {
                       </defs>
                       <circle cx="40" cy="40" r="35" fill="url(#waxGradient)" opacity="0.95" />
                       <circle cx="40" cy="40" r="35" fill="none" stroke="#8B6914" strokeWidth="2" />
-                      <text
-                        x="40"
-                        y="48"
-                        textAnchor="middle"
-                        fill="#2b312c"
-                        fontSize="28"
-                        fontFamily="serif"
-                        fontWeight="bold"
-                      >
-                        ॐ
-                      </text>
+                      
+                      {/* Home Icon */}
+                      <g transform="translate(40, 40)">
+                        {/* Roof */}
+                        <path
+                          d="M -15,-5 L 0,-18 L 15,-5"
+                          fill="none"
+                          stroke="#2b312c"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        {/* House Body */}
+                        <rect
+                          x="-12"
+                          y="-5"
+                          width="24"
+                          height="18"
+                          fill="none"
+                          stroke="#2b312c"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        {/* Door */}
+                        <rect
+                          x="-5"
+                          y="3"
+                          width="10"
+                          height="10"
+                          fill="#2b312c"
+                        />
+                        {/* Welcome dot above door */}
+                        <circle
+                          cx="0"
+                          cy="-2"
+                          r="1.5"
+                          fill="#2b312c"
+                        />
+                      </g>
                     </svg>
                     <motion.div
                       className="absolute inset-0 rounded-full"

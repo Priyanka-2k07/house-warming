@@ -217,7 +217,7 @@ const EventDetails = () => {
                   4:30 AM – 6:00 AM
                 </motion.p>
 
-                <p className="text-sage-300 text-lg">Early Morning Muhurat</p>
+                <p className="text-sage-300 text-lg">Early Morning Muhurtham</p>
               </div>
 
               {/* Corner Ornaments */}

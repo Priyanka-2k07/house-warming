@@ -105,13 +105,7 @@ const FamilyClosing = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="text-5xl md:text-7xl font-serif font-bold text-center mb-16 tracking-wide"
-          style={{
-            background: 'linear-gradient(135deg, #D4AF37 0%, #F5E6D3 50%, #D4AF37 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}
+          className="text-5xl md:text-7xl font-serif font-bold text-center mb-16 tracking-wide text-gold-400"
         >
           WITH LOVE
         </motion.h2>
@@ -144,13 +138,7 @@ const FamilyClosing = () => {
               />
               
               <p
-                className="text-3xl md:text-4xl font-serif font-semibold tracking-wide relative inline-block"
-                style={{
-                  background: 'linear-gradient(90deg, #D4AF37 0%, #F5E6D3 50%, #D4AF37 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
+                className="text-3xl md:text-4xl font-serif font-semibold tracking-wide relative inline-block text-gold-400"
               >
                 {name}
                 
@@ -196,7 +184,7 @@ const FamilyClosing = () => {
           transition={{ delay: 2 }}
           className="text-center text-ivory-200/70 text-sm md:text-base italic font-light tracking-widest"
         >
-          We eagerly await your gracious presence
+          We eagerly await your gracious presence!
         </motion.p>
 
         {/* Final Ornament */}
