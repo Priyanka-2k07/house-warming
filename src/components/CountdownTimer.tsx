@@ -48,40 +48,14 @@ const CountdownTimer = () => {
       initial={{ scale: 0.8, opacity: 0 }}
       whileInView={{ scale: 1, opacity: 1 }}
       viewport={{ once: true }}
-      whileHover={{ 
-        scale: 1.08,
-        rotateY: 10,
-        boxShadow: '0 20px 40px rgba(212,175,55,0.3)',
-      }}
-      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       className="relative flex flex-col items-center bg-gradient-to-br from-white via-gold-50/30 to-white backdrop-blur-sm rounded-2xl p-6 shadow-xl border-2 border-gold-300/40 min-w-[100px] md:min-w-[120px] overflow-hidden"
-      style={{
-        transformStyle: 'preserve-3d',
-      }}
     >
-      {/* Animated gradient background */}
-      <motion.div
-        className="absolute inset-0 opacity-20"
-        style={{
-          background: 'linear-gradient(135deg, transparent 0%, rgba(212,175,55,0.3) 50%, transparent 100%)',
-        }}
-        animate={{
-          backgroundPosition: ['0% 0%', '100% 100%'],
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: 'linear',
-        }}
-      />
-
-      {/* Number with flip animation */}
+      {/* Number with flip animation - only animates when value changes */}
       <motion.div
         key={value}
         initial={{ rotateX: -90, opacity: 0 }}
         animate={{ rotateX: 0, opacity: 1 }}
-        exit={{ rotateX: 90, opacity: 0 }}
-        transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+        transition={{ duration: 0.4, ease: 'easeOut' }}
         className="relative text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-2"
         style={{
           background: 'linear-gradient(135deg, #D4AF37 0%, #B8941F 50%, #D4AF37 100%)',
@@ -97,18 +71,6 @@ const CountdownTimer = () => {
       <div className="relative text-sm md:text-base text-sage-700 uppercase tracking-wider font-semibold">
         {label}
       </div>
-
-      {/* Corner decorations */}
-      <motion.div
-        className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-gold-400/50"
-        animate={{ opacity: [0.3, 0.8, 0.3] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      />
-      <motion.div
-        className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-gold-400/50"
-        animate={{ opacity: [0.3, 0.8, 0.3] }}
-        transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-      />
     </motion.div>
   )
 
