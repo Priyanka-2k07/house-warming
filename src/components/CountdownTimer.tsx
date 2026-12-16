@@ -19,6 +19,8 @@ const CountdownTimer = () => {
     seconds: 0,
   })
 
+  const [isFirstRender, setIsFirstRender] = useState(true)
+
   useEffect(() => {
     const calculateTimeRemaining = () => {
       const now = new Date().getTime()
@@ -42,24 +44,35 @@ const CountdownTimer = () => {
         seconds: Math.floor((difference % (1000 * 60)) / 1000),
       }
 
-      setPrevTime(timeRemaining)
-      setTimeRemaining({
-        ...newTime,
-        hasStarted: false,
+      setTimeRemaining((current) => {
+        setPrevTime({
+          days: current.days,
+          hours: current.hours,
+          minutes: current.minutes,
+          seconds: current.seconds,
+        })
+        return {
+          ...newTime,
+          hasStarted: false,
+        }
       })
+
+      if (isFirstRender) {
+        setIsFirstRender(false)
+      }
     }
 
     calculateTimeRemaining()
     const interval = setInterval(calculateTimeRemaining, 1000)
 
     return () => clearInterval(interval)
-  }, [eventDate])
+  }, [eventDate, isFirstRender])
 
   const TimeUnit = ({ value, label, hasChanged }: { value: number; label: string; hasChanged: boolean }) => (
     <div className="relative flex flex-col items-center bg-gradient-to-br from-white via-gold-50/30 to-white backdrop-blur-sm rounded-2xl p-6 shadow-xl border-2 border-gold-300/40 min-w-[100px] md:min-w-[120px] overflow-hidden">
       {/* Number - only animates if hasChanged is true */}
       <div className="relative text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-2">
-        {hasChanged ? (
+        {!isFirstRender && hasChanged ? (
           <motion.span
             key={value}
             initial={{ rotateX: -90, opacity: 0 }}
@@ -78,6 +91,23 @@ const CountdownTimer = () => {
         ) : (
           <span
             style={{
+              background: 'linear-gradient(135deg, #D4AF37 0%, #B8941F 50%, #D4AF37 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+          >
+            {String(value).padStart(2, '0')}
+          </span>
+        )}
+      </div>
+
+      {/* Label */}
+      <div className="relative text-sm md:text-base text-sage-700 uppercase tracking-wider font-semibold">
+        {label}
+      </div>
+    </div>
+  )
               background: 'linear-gradient(135deg, #D4AF37 0%, #B8941F 50%, #D4AF37 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
