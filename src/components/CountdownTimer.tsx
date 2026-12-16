@@ -108,23 +108,6 @@ const CountdownTimer = () => {
       </div>
     </div>
   )
-              background: 'linear-gradient(135deg, #D4AF37 0%, #B8941F 50%, #D4AF37 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
-          >
-            {String(value).padStart(2, '0')}
-          </span>
-        )}
-      </div>
-
-      {/* Label */}
-      <div className="relative text-sm md:text-base text-sage-700 uppercase tracking-wider font-semibold">
-        {label}
-      </div>
-    </div>
-  )
 
   return (
     <section className="py-20 px-4 relative overflow-hidden">
@@ -195,7 +178,7 @@ const CountdownTimer = () => {
               transition={{ delay: 0.5 }}
               className="text-center text-sage-600 text-sm md:text-base italic"
             >
-              Until the auspicious moment arrives
+              Until the auspicious moment arrives!
             </motion.p>
           </>
         )}
