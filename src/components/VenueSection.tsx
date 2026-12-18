@@ -183,7 +183,7 @@ const VenueSection = () => {
                 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={handleOpenMaps}
-                className="group relative px-10 py-5 bg-gradient-to-r from-gold-500 via-gold-600 to-gold-500 text-white rounded-full font-serif font-semibold text-lg shadow-2xl overflow-hidden"
+                className="group relative px-6 py-3 bg-gradient-to-r from-gold-500 via-gold-600 to-gold-500 text-white rounded-full font-serif font-semibold text-base shadow-2xl overflow-hidden"
               >
                 {/* Animated Shine Effect */}
                 <motion.div
@@ -192,9 +192,9 @@ const VenueSection = () => {
                   transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
                 />
 
-                <span className="relative flex items-center gap-3">
-                  <Navigation className="w-5 h-5" />
-                  EXPLORE LOCATION
+                <span className="relative flex items-center gap-2">
+                  <Navigation className="w-4 h-4" />
+                  📍 Get Directions
                   <motion.span
                     animate={{ x: [0, 5, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity }}
