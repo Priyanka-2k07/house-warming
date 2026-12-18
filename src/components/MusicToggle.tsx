@@ -3,8 +3,9 @@ import { motion } from 'framer-motion'
 import { Volume2, VolumeX } from 'lucide-react'
 
 const MusicToggle = () => {
-  const [isPlaying, setIsPlaying] = useState(true) // Start playing by default
+  const [isPlaying, setIsPlaying] = useState(false) // Will be set to true after first interaction
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const [hasInteracted, setHasInteracted] = useState(false)
 
   useEffect(() => {
     // Create audio element with your music file
@@ -12,28 +13,44 @@ const MusicToggle = () => {
     audio.loop = true
     audio.volume = 0.4 // 40% volume
     audioRef.current = audio
-    
-    // Force play unmuted
-    const playAudio = async () => {
+
+    // Try to autoplay (works on desktop)
+    const tryAutoplay = async () => {
       try {
         await audio.play()
         setIsPlaying(true)
+        setHasInteracted(true)
       } catch (err) {
-        console.log('Autoplay blocked by browser, user needs to interact first:', err)
-        // If autoplay fails, wait for user interaction
+        console.log('Autoplay blocked, waiting for user interaction')
         setIsPlaying(false)
       }
     }
-    
-    playAudio()
+
+    tryAutoplay()
+
+    // Start music on first user interaction (for mobile)
+    const startOnInteraction = () => {
+      if (!hasInteracted && audioRef.current) {
+        audioRef.current.play().then(() => {
+          setIsPlaying(true)
+          setHasInteracted(true)
+        }).catch(console.error)
+      }
+    }
+
+    // Listen for any user interaction
+    document.addEventListener('touchstart', startOnInteraction, { once: true })
+    document.addEventListener('click', startOnInteraction, { once: true })
 
     return () => {
+      document.removeEventListener('touchstart', startOnInteraction)
+      document.removeEventListener('click', startOnInteraction)
       if (audioRef.current) {
         audioRef.current.pause()
         audioRef.current = null
       }
     }
-  }, [])
+  }, [hasInteracted])
 
   const toggleMusic = () => {
     if (!audioRef.current) return
