@@ -6,7 +6,7 @@ const InvitationHero = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1.5 }}
-      className="min-h-screen flex items-center justify-center px-4 py-8 md:py-20 relative overflow-hidden"
+      className="min-h-screen flex items-start justify-center px-4 pt-4 pb-8 md:py-20 md:items-center relative overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, #2b312c 0%, #3c483d 50%, #4a594c 100%)',
       }}
