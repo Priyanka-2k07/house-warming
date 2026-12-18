@@ -110,9 +110,9 @@ const FamilyClosing = () => {
           WITH LOVE
         </motion.h2>
 
-        {/* Names - Each on separate line with elegant reveals */}
+        {/* Names - Elegant card-based layout */}
         <motion.div
-          className="space-y-6 mb-16"
+          className="grid gap-6 mb-16 max-w-2xl mx-auto"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -121,42 +121,27 @@ const FamilyClosing = () => {
           {names.map((name, index) => (
             <motion.div
               key={name}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{
-                delay: 0.9 + index * 0.2,
-                duration: 0.8,
-                ease: [0.6, 0.05, 0.01, 0.9],
+                delay: 0.9 + index * 0.15,
+                duration: 0.6,
+                ease: 'easeOut',
               }}
-              className="text-center relative group"
+              className="relative group"
             >
-              {/* Decorative Line Before */}
-              <motion.div
-                className="absolute left-1/2 -translate-x-1/2 -top-3 w-0 h-px bg-gold-500/30 group-hover:w-32 transition-all duration-500"
-                style={{ transformOrigin: 'center' }}
-              />
-              
-              <p
-                className="text-3xl md:text-4xl font-serif font-semibold tracking-wide relative inline-block text-gold-400"
-              >
-                {name}
+              <div className="bg-gradient-to-r from-gold-500/10 via-gold-400/5 to-gold-500/10 backdrop-blur-sm rounded-2xl p-6 border border-gold-400/30 shadow-lg hover:shadow-2xl transition-all duration-300">
+                <p className="text-2xl md:text-3xl font-serif font-bold text-center text-gold-300 leading-relaxed">
+                  {name}
+                </p>
                 
-                {/* Hover Glow Effect */}
-                <motion.span
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 blur-xl"
-                  style={{
-                    background: 'linear-gradient(90deg, transparent, rgba(212,175,55,0.3), transparent)',
-                  }}
-                  transition={{ duration: 0.3 }}
-                />
-              </p>
-
-              {/* Decorative Line After */}
-              <motion.div
-                className="absolute left-1/2 -translate-x-1/2 -bottom-3 w-0 h-px bg-gold-500/30 group-hover:w-32 transition-all duration-500"
-                style={{ transformOrigin: 'center' }}
-              />
+                {/* Decorative corners */}
+                <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-gold-400/50 rounded-tl-lg" />
+                <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-gold-400/50 rounded-tr-lg" />
+                <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-gold-400/50 rounded-bl-lg" />
+                <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-gold-400/50 rounded-br-lg" />
+              </div>
             </motion.div>
           ))}
         </motion.div>
