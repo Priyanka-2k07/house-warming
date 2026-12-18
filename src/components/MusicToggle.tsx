@@ -55,21 +55,21 @@ const MusicToggle = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-gradient-to-br from-sage-800 via-sage-700 to-sage-900 p-4"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-gradient-to-br from-sage-800 via-sage-700 to-sage-900"
           onClick={openInvitation}
         >
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-center px-4 py-8 max-w-2xl cursor-pointer w-full"
+            className="text-center px-4 w-full cursor-pointer"
           >
             {/* Decorative top border */}
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 0.5, duration: 1 }}
-              className="w-full h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent mb-6"
+              className="w-full h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent mb-4"
             />
 
             {/* Tamil Heading */}
@@ -77,7 +77,7 @@ const MusicToggle = () => {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.7 }}
-              className="text-4xl md:text-7xl font-serif font-bold text-gold-400 mb-6"
+              className="text-4xl md:text-7xl font-serif font-bold text-gold-400 mb-4"
             >
               புதுமனை புகுவிழா
             </motion.h1>
@@ -87,9 +87,9 @@ const MusicToggle = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.9, type: 'spring', stiffness: 200 }}
-              className="inline-block my-4"
+              className="inline-block my-3"
             >
-              <svg width="50" height="50" viewBox="0 0 60 60" className="text-gold-500">
+              <svg width="40" height="40" viewBox="0 0 60 60" className="text-gold-500">
                 {[...Array(8)].map((_, i) => {
                   const angle = (i * 360) / 8
                   return (
@@ -114,7 +114,7 @@ const MusicToggle = () => {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 1.1 }}
-              className="text-2xl md:text-5xl font-serif font-semibold text-gold-300 mb-6"
+              className="text-2xl md:text-5xl font-serif font-semibold text-gold-300 mb-4"
             >
               Housewarming Ceremony
             </motion.h2>
@@ -124,7 +124,7 @@ const MusicToggle = () => {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 1.3, duration: 1 }}
-              className="w-full h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent mt-6 mb-8"
+              className="w-full h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent mt-4 mb-6"
             />
 
             {/* Call to action with emojis */}
@@ -147,7 +147,7 @@ const MusicToggle = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 2 }}
-              className="text-sage-300 text-xs mt-6 italic"
+              className="text-sage-300 text-xs mt-4 italic"
             >
               Tap to view the invitation
             </motion.p>
