@@ -72,14 +72,14 @@ const MusicToggle = () => {
               className="w-full h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent mb-4"
             />
 
-            {/* Tamil Heading */}
+            {/* Main Heading - Housewarming Ceremony */}
             <motion.h1
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.7 }}
-              className="text-4xl md:text-7xl font-serif font-bold text-gold-400 mb-3"
+              className="text-4xl md:text-6xl font-serif font-bold text-gold-400 mb-4"
             >
-              புதுமனை புகுவிழா
+              Housewarming Ceremony
             </motion.h1>
 
             {/* Decorative icon */}
@@ -87,7 +87,7 @@ const MusicToggle = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.9, type: 'spring', stiffness: 200 }}
-              className="inline-block my-2"
+              className="inline-block my-3"
             >
               <svg width="30" height="30" viewBox="0 0 60 60" className="text-gold-500">
                 {[...Array(8)].map((_, i) => {
@@ -108,16 +108,6 @@ const MusicToggle = () => {
                 <circle cx="30" cy="30" r="6" fill="currentColor" />
               </svg>
             </motion.div>
-
-            {/* English subtitle */}
-            <motion.h2
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 1.1 }}
-              className="text-2xl md:text-4xl font-serif font-semibold text-gold-300 mb-3"
-            >
-              Housewarming Ceremony
-            </motion.h2>
 
             {/* Subtitle with decorative symbols */}
             <motion.p
