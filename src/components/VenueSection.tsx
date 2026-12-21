@@ -50,21 +50,21 @@ const VenueSection = () => {
         className="max-w-5xl mx-auto relative z-10"
       >
         {/* Section Title */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-8 md:mb-16">
           <motion.div
             initial={{ scale: 0 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-            className="inline-block mb-6"
+            className="inline-block mb-4 md:mb-6"
           >
-            <div className="bg-gold-500/10 p-6 rounded-full backdrop-blur-sm border border-gold-500/30">
-              <MapPin className="w-12 h-12 text-gold-400" strokeWidth={1.5} />
+            <div className="bg-gold-500/10 p-4 md:p-6 rounded-full backdrop-blur-sm border border-gold-500/30">
+              <MapPin className="w-8 h-8 md:w-12 md:h-12 text-gold-400" strokeWidth={1.5} />
             </div>
           </motion.div>
 
           <h2
-            className="text-4xl md:text-6xl font-serif font-bold mb-4 tracking-wide"
+            className="text-2xl md:text-6xl font-serif font-bold mb-4 tracking-wide"
             style={{
               background: 'linear-gradient(135deg, #D4AF37 0%, #F5E6D3 50%, #D4AF37 100%)',
               WebkitBackgroundClip: 'text',
@@ -99,7 +99,7 @@ const VenueSection = () => {
         >
           {/* Decorative Header */}
           <div
-            className="relative p-8 border-b overflow-hidden"
+            className="relative p-5 md:p-8 border-b overflow-hidden"
             style={{
               borderColor: 'rgba(212,175,55,0.2)',
               background: 'linear-gradient(90deg, rgba(212,175,55,0.05) 0%, rgba(95,114,97,0.05) 100%)',
@@ -107,7 +107,7 @@ const VenueSection = () => {
           >
             {/* Animated Corner Decoration */}
             <svg
-              className="absolute top-0 right-0 w-32 h-32 text-gold-500 opacity-10"
+              className="absolute top-0 right-0 w-20 h-20 md:w-32 md:h-32 text-gold-500 opacity-10"
               viewBox="0 0 100 100"
             >
               {[...Array(5)].map((_, i) => (
@@ -123,14 +123,14 @@ const VenueSection = () => {
               ))}
             </svg>
 
-            <h3 className="text-3xl md:text-4xl font-sans font-bold text-center text-gold-400 relative z-10 tracking-wide">
+            <h3 className="text-xl md:text-4xl font-sans font-bold text-center text-gold-400 relative z-10 tracking-wide">
               Venue Location
             </h3>
           </div>
 
           {/* Address and QR Code - Centered Layout */}
-          <div className="p-8 md:p-12">
-            <div className="flex flex-col items-center gap-6">
+          <div className="p-6 md:p-12">
+            <div className="flex flex-col items-center gap-4 md:gap-6">
               {/* Address - Centered */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -139,7 +139,7 @@ const VenueSection = () => {
                 transition={{ delay: 0.5 }}
                 className="text-center max-w-2xl"
               >
-                <p className="text-xl md:text-2xl lg:text-3xl font-sans text-ivory-100 leading-relaxed font-medium">
+                <p className="text-base md:text-2xl lg:text-3xl font-sans text-ivory-100 leading-relaxed font-medium">
                   580 Nethaji Nagar, Valudhareddy,<br />
                   Villupuram, Tamil Nadu, India
                 </p>
@@ -155,15 +155,15 @@ const VenueSection = () => {
               >
                 <div className="relative">
                   {/* QR Code Frame */}
-                  <div className="p-4 bg-white rounded-xl shadow-2xl">
+                  <div className="p-3 md:p-4 bg-white rounded-xl shadow-2xl">
                     <img
                       src="/House Address.jpeg"
                       alt="Location QR Code"
-                      className="w-40 h-40 md:w-48 md:h-48"
+                      className="w-32 h-32 md:w-48 md:h-48"
                     />
                   </div>
                   {/* QR Code Label */}
-                  <p className="text-center mt-3 text-sage-300 text-sm font-sans">Scan for directions</p>
+                  <p className="text-center mt-2 md:mt-3 text-sage-300 text-xs md:text-sm font-sans">Scan for directions</p>
                 </div>
               </motion.div>
             </div>
@@ -183,7 +183,7 @@ const VenueSection = () => {
                 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={handleOpenMaps}
-                className="group relative px-6 py-3 bg-gradient-to-r from-gold-500 via-gold-600 to-gold-500 text-white rounded-full font-serif font-semibold text-base shadow-2xl overflow-hidden"
+                className="group relative px-5 py-2.5 md:px-6 md:py-3 bg-gradient-to-r from-gold-500 via-gold-600 to-gold-500 text-white rounded-full font-serif font-semibold text-sm md:text-base shadow-2xl overflow-hidden"
               >
                 {/* Animated Shine Effect */}
                 <motion.div
@@ -211,7 +211,7 @@ const VenueSection = () => {
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.9 }}
-              className="flex items-center justify-center gap-4 mt-10"
+              className="flex items-center justify-center gap-4 mt-6 md:mt-10"
             >
               <div className="w-16 h-px bg-gold-400/50" />
               <motion.div
@@ -254,7 +254,7 @@ const VenueSection = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 1 }}
-          className="text-center mt-10 text-ivory-200/60 text-sm md:text-base italic font-light tracking-wide"
+          className="text-center mt-6 md:mt-10 text-ivory-200/60 text-xs md:text-base italic font-light tracking-wide"
         >
           We look forward to welcoming you to our new home
         </motion.p>

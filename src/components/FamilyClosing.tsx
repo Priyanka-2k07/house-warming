@@ -40,9 +40,9 @@ const FamilyClosing = () => {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1.5, ease: [0.6, 0.05, 0.01, 0.9] }}
-          className="flex items-center justify-center gap-6 mb-12"
+          className="flex items-center justify-center gap-4 md:gap-6 mb-8 md:mb-12"
         >
-          <div className="w-24 h-px bg-gradient-to-r from-transparent via-gold-500 to-gold-500" />
+          <div className="w-16 md:w-24 h-px bg-gradient-to-r from-transparent via-gold-500 to-gold-500" />
           <motion.div
             animate={{
               scale: [1, 1.2, 1],
@@ -54,7 +54,7 @@ const FamilyClosing = () => {
               ease: 'linear',
             }}
           >
-            <svg width="40" height="40" viewBox="0 0 40 40" className="text-gold-500">
+            <svg width="30" height="30" viewBox="0 0 40 40" className="text-gold-500 md:w-10 md:h-10">
               {[...Array(8)].map((_, i) => {
                 const angle = (i * 360) / 8
                 return (
@@ -73,7 +73,7 @@ const FamilyClosing = () => {
               <circle cx="20" cy="20" r="5" fill="currentColor" />
             </svg>
           </motion.div>
-          <div className="w-24 h-px bg-gradient-to-l from-transparent via-gold-500 to-gold-500" />
+          <div className="w-16 md:w-24 h-px bg-gradient-to-l from-transparent via-gold-500 to-gold-500" />
         </motion.div>
 
         {/* Heart Icon */}
@@ -82,10 +82,10 @@ const FamilyClosing = () => {
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3, type: 'spring', stiffness: 200 }}
-          className="flex justify-center mb-10"
+          className="flex justify-center mb-6 md:mb-10"
         >
           <motion.div
-            className="relative bg-gold-500/10 p-6 rounded-full backdrop-blur-sm border border-gold-500/30"
+            className="relative bg-gold-500/10 p-4 md:p-6 rounded-full backdrop-blur-sm border border-gold-500/30"
             animate={{
               boxShadow: [
                 '0 0 20px rgba(212,175,55,0.3)',
@@ -95,7 +95,7 @@ const FamilyClosing = () => {
             }}
             transition={{ duration: 3, repeat: Infinity }}
           >
-            <Heart className="w-10 h-10 text-gold-400 fill-gold-400" />
+            <Heart className="w-7 h-7 md:w-10 md:h-10 text-gold-400 fill-gold-400" />
           </motion.div>
         </motion.div>
 
@@ -105,14 +105,14 @@ const FamilyClosing = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="text-5xl md:text-7xl font-serif font-bold text-center mb-16 tracking-wide text-gold-400"
+          className="text-3xl md:text-7xl font-serif font-bold text-center mb-10 md:mb-16 tracking-wide text-gold-400"
         >
           WITH LOVE
         </motion.h2>
 
         {/* Names - Elegant card-based layout */}
         <motion.div
-          className="grid gap-6 mb-16 max-w-2xl mx-auto"
+          className="grid gap-4 md:gap-6 mb-10 md:mb-16 max-w-2xl mx-auto"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -131,8 +131,8 @@ const FamilyClosing = () => {
               }}
               className="relative group"
             >
-              <div className="bg-gradient-to-r from-gold-500/10 via-gold-400/5 to-gold-500/10 backdrop-blur-sm rounded-2xl p-6 border border-gold-400/30 shadow-lg hover:shadow-2xl transition-all duration-300">
-                <p className="text-2xl md:text-3xl font-serif font-bold text-center text-gold-300 leading-relaxed">
+              <div className="bg-gradient-to-r from-gold-500/10 via-gold-400/5 to-gold-500/10 backdrop-blur-sm rounded-2xl p-4 md:p-6 border border-gold-400/30 shadow-lg hover:shadow-2xl transition-all duration-300">
+                <p className="text-lg md:text-3xl font-serif font-bold text-center text-gold-300 leading-relaxed">
                   {name}
                 </p>
                 
@@ -152,13 +152,13 @@ const FamilyClosing = () => {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1.5, delay: 1.8, ease: [0.6, 0.05, 0.01, 0.9] }}
-          className="flex items-center justify-center gap-4 mb-10"
+          className="flex items-center justify-center gap-3 md:gap-4 mb-6 md:mb-10"
         >
-          <div className="w-20 h-px bg-gradient-to-r from-transparent to-gold-500" />
+          <div className="w-16 md:w-20 h-px bg-gradient-to-r from-transparent to-gold-500" />
           <div className="w-2 h-2 bg-gold-500 rounded-full" />
-          <div className="w-12 h-px bg-gold-400" />
+          <div className="w-10 md:w-12 h-px bg-gold-400" />
           <div className="w-2 h-2 bg-gold-500 rounded-full" />
-          <div className="w-20 h-px bg-gradient-to-l from-transparent to-gold-500" />
+          <div className="w-16 md:w-20 h-px bg-gradient-to-l from-transparent to-gold-500" />
         </motion.div>
 
         {/* Closing Message */}
@@ -167,7 +167,7 @@ const FamilyClosing = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 2 }}
-          className="text-center text-ivory-200/70 text-sm md:text-base italic font-light tracking-widest"
+          className="text-center text-ivory-200/70 text-xs md:text-base italic font-light tracking-widest"
         >
           We eagerly await your gracious presence!
         </motion.p>
@@ -178,7 +178,7 @@ const FamilyClosing = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 2.2, type: 'spring' }}
-          className="flex items-center justify-center gap-4 mt-12"
+          className="flex items-center justify-center gap-4 mt-8 md:mt-12"
         >
           <motion.svg
             width="60"
