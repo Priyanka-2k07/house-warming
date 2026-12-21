@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Heart } from 'lucide-react'
 
 const FamilyClosing = () => {
-  const names = ['Govindan, SriRam Tyre Works', 'Chitra Govindan', 'Praba Karan, B.E., CTS', 'Priyanka, B.E.']
+  const names = ['Govindan, SriRam Tyre Works', 'Chitra Govindan', 'Prabakaran, B.E., CTS', 'Priyanka, B.E.']
 
   return (
     <section
