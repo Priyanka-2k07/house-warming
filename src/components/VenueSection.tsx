@@ -157,7 +157,7 @@ const VenueSection = () => {
                   {/* QR Code Frame */}
                   <div className="p-4 bg-white rounded-xl shadow-2xl">
                     <img
-                      src="/Home Address.png?v=2"
+                      src="/House Address.jpeg"
                       alt="Location QR Code"
                       className="w-40 h-40 md:w-48 md:h-48"
                     />
