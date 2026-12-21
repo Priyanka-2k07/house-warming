@@ -77,7 +77,7 @@ const MusicToggle = () => {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.7 }}
-              className="text-4xl md:text-7xl font-serif font-bold text-gold-400 mb-4"
+              className="text-4xl md:text-7xl font-serif font-bold text-gold-400 mb-3"
             >
               புதுமனை புகுவிழா
             </motion.h1>
@@ -87,9 +87,9 @@ const MusicToggle = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.9, type: 'spring', stiffness: 200 }}
-              className="inline-block my-3"
+              className="inline-block my-2"
             >
-              <svg width="40" height="40" viewBox="0 0 60 60" className="text-gold-500">
+              <svg width="30" height="30" viewBox="0 0 60 60" className="text-gold-500">
                 {[...Array(8)].map((_, i) => {
                   const angle = (i * 360) / 8
                   return (
@@ -114,10 +114,40 @@ const MusicToggle = () => {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 1.1 }}
-              className="text-2xl md:text-5xl font-serif font-semibold text-gold-300 mb-4"
+              className="text-2xl md:text-4xl font-serif font-semibold text-gold-300 mb-3"
             >
               Housewarming Ceremony
             </motion.h2>
+
+            {/* Subtitle with decorative symbols */}
+            <motion.p
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 1.3 }}
+              className="text-lg md:text-xl text-sage-200 mb-2 italic"
+            >
+              ✦ A New Beginning, A New Blessing ✦
+            </motion.p>
+
+            {/* You're Cordially Invited */}
+            <motion.p
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 1.5 }}
+              className="text-base md:text-lg text-ivory-200 mb-2 font-semibold"
+            >
+              You're Cordially Invited
+            </motion.p>
+
+            {/* Join us message */}
+            <motion.p
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 1.7 }}
+              className="text-sm md:text-base text-sage-300 mb-6"
+            >
+              Join us as we celebrate the joy of our new home.
+            </motion.p>
 
             {/* Decorative bottom border */}
             <motion.div
@@ -131,7 +161,7 @@ const MusicToggle = () => {
             <motion.div
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 1.5 }}
+              transition={{ delay: 1.9 }}
             >
               <motion.button
                 whileHover={{ scale: 1.05 }}
