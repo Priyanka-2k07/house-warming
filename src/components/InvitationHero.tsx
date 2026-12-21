@@ -145,7 +145,7 @@ const InvitationHero = () => {
                 transition={{ duration: 0.8, delay: 2.7 }}
                 className="text-base md:text-lg lg:text-xl text-ivory-100 leading-relaxed md:leading-loose font-light space-y-2"
               >
-                <p className="mb-3 font-semibold">With the divine blessings of Almighty and the blessings of our elders,</p>
+                <p className="mb-3">With the divine blessings of Almighty and the blessings of our elders,</p>
                 <p className="mb-4">We cordially invite you and your family to grace the auspicious occasion of our new home's housewarming ceremony.</p>
               </motion.div>
 
@@ -157,7 +157,7 @@ const InvitationHero = () => {
                 className="text-base md:text-lg lg:text-xl text-ivory-100 leading-relaxed md:leading-loose font-light space-y-2 pt-4"
               >
                 <p className="mb-2">Your presence, warm wishes, and blessings will make our celebration even more joyful and memorable.</p>
-                <p className="font-semibold">We look forward to welcoming you and your family!</p>
+                <p>We look forward to welcoming you and your family!</p>
               </motion.div>
             </motion.div>
 
