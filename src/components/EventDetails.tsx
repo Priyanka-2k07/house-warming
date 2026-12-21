@@ -1,7 +1,74 @@
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Calendar, Clock } from 'lucide-react'
 
 const EventDetails = () => {
+  const eventDate = new Date('2027-01-20T04:30:00+05:30').getTime()
+  
+  const [timeRemaining, setTimeRemaining] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+    hasStarted: false,
+  })
+
+  const [prevTime, setPrevTime] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  })
+
+  const [isFirstRender, setIsFirstRender] = useState(true)
+
+  useEffect(() => {
+    const calculateTimeRemaining = () => {
+      const now = new Date().getTime()
+      const difference = eventDate - now
+
+      if (difference <= 0) {
+        setTimeRemaining({
+          days: 0,
+          hours: 0,
+          minutes: 0,
+          seconds: 0,
+          hasStarted: true,
+        })
+        return
+      }
+
+      const newTime = {
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+        minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+        seconds: Math.floor((difference % (1000 * 60)) / 1000),
+      }
+
+      setTimeRemaining((current) => {
+        setPrevTime({
+          days: current.days,
+          hours: current.hours,
+          minutes: current.minutes,
+          seconds: current.seconds,
+        })
+        return {
+          ...newTime,
+          hasStarted: false,
+        }
+      })
+
+      if (isFirstRender) {
+        setIsFirstRender(false)
+      }
+    }
+
+    calculateTimeRemaining()
+    const interval = setInterval(calculateTimeRemaining, 1000)
+
+    return () => clearInterval(interval)
+  }, [eventDate, isFirstRender])
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -21,6 +88,44 @@ const EventDetails = () => {
     },
   }
 
+  const TimeUnit = ({ value, label, hasChanged }: { value: number; label: string; hasChanged: boolean }) => (
+    <div className="relative flex flex-col items-center bg-gradient-to-br from-white via-gold-50/30 to-white backdrop-blur-sm rounded-2xl p-6 shadow-xl border-2 border-gold-300/40 min-w-[100px] md:min-w-[120px] overflow-hidden">
+      <div className="relative text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-2">
+        {!isFirstRender && hasChanged ? (
+          <motion.span
+            key={value}
+            initial={{ rotateX: -90, opacity: 0 }}
+            animate={{ rotateX: 0, opacity: 1 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            style={{
+              background: 'linear-gradient(135deg, #D4AF37 0%, #B8941F 50%, #D4AF37 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              display: 'inline-block',
+            }}
+          >
+            {String(value).padStart(2, '0')}
+          </motion.span>
+        ) : (
+          <span
+            style={{
+              background: 'linear-gradient(135deg, #D4AF37 0%, #B8941F 50%, #D4AF37 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+          >
+            {String(value).padStart(2, '0')}
+          </span>
+        )}
+      </div>
+      <div className="relative text-sm md:text-base text-sage-700 uppercase tracking-wider font-semibold">
+        {label}
+      </div>
+    </div>
+  )
+
   return (
     <section
       className="py-16 md:py-24 px-4 sm:px-6 relative overflow-hidden"
@@ -28,7 +133,6 @@ const EventDetails = () => {
         background: 'linear-gradient(180deg, #4a594c 0%, #3c483d 50%, #2b312c 100%)',
       }}
     >
-      {/* Parallax Background Layer */}
       <motion.div
         className="absolute inset-0 opacity-10"
         style={{
@@ -52,7 +156,7 @@ const EventDetails = () => {
         viewport={{ once: true, margin: '-100px' }}
         className="max-w-6xl mx-auto relative z-10"
       >
-        {/* Section Title with Ornamental Design */}
+        {/* Section Title */}
         <motion.div variants={itemVariants} className="text-center mb-20">
           <motion.svg
             className="w-20 h-20 mx-auto mb-6 text-gold-500"
@@ -104,8 +208,8 @@ const EventDetails = () => {
           />
         </motion.div>
 
-        {/* Details Grid with Premium Cards */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
+        {/* Date & Time Grid */}
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
           {/* Date Card */}
           <motion.div
             variants={itemVariants}
@@ -121,7 +225,6 @@ const EventDetails = () => {
                 boxShadow: '0 10px 40px rgba(0,0,0,0.3)',
               }}
             >
-              {/* Animated Background */}
               <motion.div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                 style={{
@@ -129,7 +232,6 @@ const EventDetails = () => {
                 }}
               />
 
-              {/* Icon */}
               <motion.div
                 className="relative bg-gold-500/20 w-20 h-20 rounded-full flex items-center justify-center mb-8 mx-auto"
                 whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
@@ -155,7 +257,6 @@ const EventDetails = () => {
                 <p className="text-sage-300 text-lg">Wednesday</p>
               </div>
 
-              {/* Corner Ornaments */}
               <svg
                 className="absolute top-4 left-4 w-8 h-8 text-gold-500 opacity-30"
                 viewBox="0 0 32 32"
@@ -186,7 +287,6 @@ const EventDetails = () => {
                 boxShadow: '0 10px 40px rgba(0,0,0,0.3)',
               }}
             >
-              {/* Animated Background */}
               <motion.div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                 style={{
@@ -194,7 +294,6 @@ const EventDetails = () => {
                 }}
               />
 
-              {/* Icon */}
               <motion.div
                 className="relative bg-sage-500/20 w-20 h-20 rounded-full flex items-center justify-center mb-8 mx-auto"
                 whileHover={{ rotate: [0, 360], scale: 1.1 }}
@@ -224,7 +323,6 @@ const EventDetails = () => {
                 <p className="text-sage-300 text-lg">Early Morning Muhurtham</p>
               </div>
 
-              {/* Corner Ornaments */}
               <svg
                 className="absolute bottom-4 left-4 w-8 h-8 text-sage-400 opacity-30"
                 viewBox="0 0 32 32"
@@ -241,31 +339,54 @@ const EventDetails = () => {
           </motion.div>
         </div>
 
-        {/* Decorative Divider */}
+        {/* Countdown Section */}
         <motion.div
           variants={itemVariants}
-          className="flex items-center justify-center gap-4"
+          className="mt-16"
         >
-          <motion.div
-            className="w-16 h-px bg-gold-400"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          />
-          <motion.div
-            animate={{ rotate: [0, 180, 360] }}
-            transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-          >
-            <div className="w-3 h-3 bg-gold-500 rounded-sm rotate-45 border border-gold-400" />
-          </motion.div>
-          <motion.div
-            className="w-16 h-px bg-gold-400"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          />
+          <div className="text-center mb-8">
+            <h3 className="text-3xl md:text-4xl font-serif font-bold text-gold-400 mb-2">
+              Counting Down
+            </h3>
+            <div className="w-24 h-1 bg-gradient-to-r from-gold-500 to-gold-600 mx-auto rounded-full" />
+          </div>
+
+          {!timeRemaining.hasStarted && (
+            <>
+              <div className="flex flex-wrap justify-center gap-4 md:gap-6 mb-6">
+                <TimeUnit 
+                  value={timeRemaining.days} 
+                  label="Days" 
+                  hasChanged={timeRemaining.days !== prevTime.days}
+                />
+                <TimeUnit 
+                  value={timeRemaining.hours} 
+                  label="Hours" 
+                  hasChanged={timeRemaining.hours !== prevTime.hours}
+                />
+                <TimeUnit 
+                  value={timeRemaining.minutes} 
+                  label="Minutes" 
+                  hasChanged={timeRemaining.minutes !== prevTime.minutes}
+                />
+                <TimeUnit 
+                  value={timeRemaining.seconds} 
+                  label="Seconds" 
+                  hasChanged={timeRemaining.seconds !== prevTime.seconds}
+                />
+              </div>
+
+              <motion.p
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5 }}
+                className="text-center text-sage-300 text-sm md:text-base italic"
+              >
+                Until the auspicious moment arrives
+              </motion.p>
+            </>
+          )}
         </motion.div>
       </motion.div>
     </section>

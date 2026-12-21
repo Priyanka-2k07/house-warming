@@ -1,6 +1,5 @@
 import InvitationHero from './components/InvitationHero'
 import EventDetails from './components/EventDetails'
-import CountdownTimer from './components/CountdownTimer'
 import VenueSection from './components/VenueSection'
 import FamilyClosing from './components/FamilyClosing'
 import MusicToggle from './components/MusicToggle'
@@ -40,7 +39,6 @@ function App() {
       <main className="relative z-10">
         <InvitationHero />
         <EventDetails />
-        <CountdownTimer />
         <VenueSection />
         <ShareButtons />
         <FamilyClosing />
