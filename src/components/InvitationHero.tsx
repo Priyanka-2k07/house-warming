@@ -83,18 +83,18 @@ const InvitationHero = () => {
                 d="M0,20 L80,20 M320,20 L400,20"
                 stroke="#D4AF37"
                 strokeWidth="1"
-                opacity="0.6"
+                opacity="0.3"
               />
-              <circle cx="100" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
-              <circle cx="300" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
+              <circle cx="100" cy="20" r="3" fill="#D4AF37" opacity="0.5" />
+              <circle cx="300" cy="20" r="3" fill="#D4AF37" opacity="0.5" />
               <path
                 d="M120,20 Q140,10 160,20 Q180,30 200,20 Q220,10 240,20 Q260,30 280,20"
                 stroke="#D4AF37"
                 strokeWidth="1.5"
                 fill="none"
-                opacity="0.7"
+                opacity="0.4"
               />
-              <circle cx="200" cy="20" r="5" fill="#D4AF37" opacity="0.9" />
+              <circle cx="200" cy="20" r="5" fill="#D4AF37" opacity="0.6" />
             </motion.svg>
 
             {/* Main Title - English */}
@@ -170,11 +170,11 @@ const InvitationHero = () => {
               viewBox="0 0 400 40"
               fill="none"
             >
-              <path d="M0,20 L80,20 M320,20 L400,20" stroke="#D4AF37" strokeWidth="1" opacity="0.6" />
-              <circle cx="100" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
-              <circle cx="300" cy="20" r="3" fill="#D4AF37" opacity="0.8" />
-              <path d="M120,20 Q140,10 160,20 Q180,30 200,20 Q220,10 240,20 Q260,30 280,20" stroke="#D4AF37" strokeWidth="1.5" fill="none" opacity="0.7" />
-              <circle cx="200" cy="20" r="5" fill="#D4AF37" opacity="0.9" />
+              <path d="M0,20 L80,20 M320,20 L400,20" stroke="#D4AF37" strokeWidth="1" opacity="0.3" />
+              <circle cx="100" cy="20" r="3" fill="#D4AF37" opacity="0.5" />
+              <circle cx="300" cy="20" r="3" fill="#D4AF37" opacity="0.5" />
+              <path d="M120,20 Q140,10 160,20 Q180,30 200,20 Q220,10 240,20 Q260,30 280,20" stroke="#D4AF37" strokeWidth="1.5" fill="none" opacity="0.4" />
+              <circle cx="200" cy="20" r="5" fill="#D4AF37" opacity="0.6" />
             </motion.svg>
           </motion.div>
 
