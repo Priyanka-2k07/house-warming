@@ -128,7 +128,7 @@ const EventDetails = () => {
 
   return (
     <section
-      className="py-16 md:py-24 px-4 sm:px-6 relative overflow-hidden"
+      className="py-8 md:py-24 px-4 sm:px-6 relative overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, #4a594c 0%, #3c483d 50%, #2b312c 100%)',
       }}
@@ -157,9 +157,9 @@ const EventDetails = () => {
         className="max-w-6xl mx-auto relative z-10"
       >
         {/* Section Title */}
-        <motion.div variants={itemVariants} className="text-center mb-20">
+        <motion.div variants={itemVariants} className="text-center mb-8 md:mb-20">
           <motion.svg
-            className="w-20 h-20 mx-auto mb-6 text-gold-500"
+            className="w-12 h-12 md:w-20 md:h-20 mx-auto mb-3 md:mb-6 text-gold-500"
             viewBox="0 0 80 80"
             fill="none"
             animate={{ rotate: [0, 360] }}
@@ -188,7 +188,7 @@ const EventDetails = () => {
           </motion.svg>
 
           <h2
-            className="text-4xl md:text-6xl font-serif font-bold mb-4 tracking-wide"
+            className="text-2xl md:text-6xl font-serif font-bold mb-2 md:mb-4 tracking-wide"
             style={{
               background: 'linear-gradient(135deg, #D4AF37 0%, #F5E6D3 50%, #D4AF37 100%)',
               WebkitBackgroundClip: 'text',
@@ -209,7 +209,7 @@ const EventDetails = () => {
         </motion.div>
 
         {/* Date & Time Grid */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
+        <div className="grid md:grid-cols-2 gap-4 md:gap-12 mb-8 md:mb-16">
           {/* Date Card */}
           <motion.div
             variants={itemVariants}
@@ -218,7 +218,7 @@ const EventDetails = () => {
             className="relative group"
           >
             <div
-              className="relative p-10 rounded-3xl overflow-hidden backdrop-blur-sm"
+              className="relative p-6 md:p-10 rounded-3xl overflow-hidden backdrop-blur-sm"
               style={{
                 background: 'linear-gradient(135deg, rgba(212,175,55,0.15) 0%, rgba(95,114,97,0.15) 100%)',
                 border: '1px solid rgba(212,175,55,0.3)',
@@ -233,20 +233,20 @@ const EventDetails = () => {
               />
 
               <motion.div
-                className="relative bg-gold-500/20 w-20 h-20 rounded-full flex items-center justify-center mb-8 mx-auto"
+                className="relative bg-gold-500/20 w-12 h-12 md:w-20 md:h-20 rounded-full flex items-center justify-center mb-4 md:mb-8 mx-auto"
                 whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
                 transition={{ duration: 0.5 }}
               >
-                <Calendar className="w-10 h-10 text-gold-400" strokeWidth={1.5} />
+                <Calendar className="w-6 h-6 md:w-10 md:h-10 text-gold-400" strokeWidth={1.5} />
               </motion.div>
 
               <div className="relative text-center">
-                <h3 className="text-xl font-serif font-semibold text-gold-400 mb-4 tracking-wider">
+                <h3 className="text-base md:text-xl font-serif font-semibold text-gold-400 mb-2 md:mb-4 tracking-wider">
                   DATE
                 </h3>
 
                 <motion.p
-                  className="text-4xl md:text-5xl font-serif font-bold text-ivory-100 mb-3"
+                  className="text-2xl md:text-5xl font-serif font-bold text-ivory-100 mb-2 md:mb-3"
                   initial={{ scale: 0.9 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true }}
@@ -254,7 +254,7 @@ const EventDetails = () => {
                   20th January 2027
                 </motion.p>
 
-                <p className="text-sage-300 text-lg">Wednesday</p>
+                <p className="text-sage-300 text-sm md:text-lg">Wednesday</p>
               </div>
 
               <svg
@@ -280,7 +280,7 @@ const EventDetails = () => {
             className="relative group"
           >
             <div
-              className="relative p-10 rounded-3xl overflow-hidden backdrop-blur-sm"
+              className="relative p-6 md:p-10 rounded-3xl overflow-hidden backdrop-blur-sm"
               style={{
                 background: 'linear-gradient(135deg, rgba(95,114,97,0.15) 0%, rgba(212,175,55,0.15) 100%)',
                 border: '1px solid rgba(95,114,97,0.3)',
@@ -295,32 +295,32 @@ const EventDetails = () => {
               />
 
               <motion.div
-                className="relative bg-sage-500/20 w-20 h-20 rounded-full flex items-center justify-center mb-8 mx-auto"
+                className="relative bg-sage-500/20 w-12 h-12 md:w-20 md:h-20 rounded-full flex items-center justify-center mb-4 md:mb-8 mx-auto"
                 whileHover={{ rotate: [0, 360], scale: 1.1 }}
                 transition={{ duration: 1 }}
               >
-                <Clock className="w-10 h-10 text-sage-300" strokeWidth={1.5} />
+                <Clock className="w-6 h-6 md:w-10 md:h-10 text-sage-300" strokeWidth={1.5} />
               </motion.div>
 
               <div className="relative text-center">
-                <h3 className="text-xl font-serif font-semibold text-sage-300 mb-4 tracking-wider">
+                <h3 className="text-base md:text-xl font-serif font-semibold text-sage-300 mb-2 md:mb-4 tracking-wider">
                   TIME
                 </h3>
 
                 <motion.div
-                  className="text-ivory-100 mb-3 font-serif"
+                  className="text-ivory-100 mb-2 md:mb-3 font-serif"
                   initial={{ scale: 0.9 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true }}
                 >
-                  <span className="text-4xl md:text-5xl font-bold">4:30</span>
-                  <span className="text-2xl md:text-3xl font-semibold ml-1">AM</span>
-                  <span className="text-3xl md:text-4xl font-bold mx-2">–</span>
-                  <span className="text-4xl md:text-5xl font-bold">6:00</span>
-                  <span className="text-2xl md:text-3xl font-semibold ml-1">AM</span>
+                  <span className="text-2xl md:text-5xl font-bold">4:30</span>
+                  <span className="text-lg md:text-3xl font-semibold ml-1">AM</span>
+                  <span className="text-xl md:text-4xl font-bold mx-2">–</span>
+                  <span className="text-2xl md:text-5xl font-bold">6:00</span>
+                  <span className="text-lg md:text-3xl font-semibold ml-1">AM</span>
                 </motion.div>
 
-                <p className="text-sage-300 text-lg">Early Morning Muhurtham</p>
+                <p className="text-sage-300 text-sm md:text-lg">Early Morning Muhurtham</p>
               </div>
 
               <svg
@@ -342,18 +342,18 @@ const EventDetails = () => {
         {/* Countdown Section */}
         <motion.div
           variants={itemVariants}
-          className="mt-16"
+          className="mt-8 md:mt-16"
         >
-          <div className="text-center mb-8">
-            <h3 className="text-3xl md:text-4xl font-serif font-bold text-gold-400 mb-2">
+          <div className="text-center mb-4 md:mb-8">
+            <h3 className="text-xl md:text-4xl font-serif font-bold text-gold-400 mb-1 md:mb-2">
               Counting Down
             </h3>
-            <div className="w-24 h-1 bg-gradient-to-r from-gold-500 to-gold-600 mx-auto rounded-full" />
+            <div className="w-16 md:w-24 h-1 bg-gradient-to-r from-gold-500 to-gold-600 mx-auto rounded-full" />
           </div>
 
           {!timeRemaining.hasStarted && (
             <>
-              <div className="flex flex-wrap justify-center gap-2 md:gap-6 mb-6">
+              <div className="flex flex-wrap justify-center gap-2 md:gap-6 mb-4 md:mb-6">
                 <TimeUnit 
                   value={timeRemaining.days} 
                   label="Days" 

@@ -6,7 +6,7 @@ const FamilyClosing = () => {
 
   return (
     <section
-      className="py-16 md:py-24 px-4 sm:px-6 relative overflow-hidden"
+      className="py-8 md:py-24 px-4 sm:px-6 relative overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, #4a594c 0%, #3c483d 50%, #2b312c 100%)',
       }}
