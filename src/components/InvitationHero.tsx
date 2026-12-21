@@ -97,7 +97,7 @@ const InvitationHero = () => {
               <circle cx="200" cy="20" r="5" fill="#D4AF37" opacity="0.9" />
             </motion.svg>
 
-            {/* Main Title - Tamil */}
+            {/* Main Title - English */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
@@ -110,7 +110,7 @@ const InvitationHero = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1, delay: 1 }}
               >
-                புதுமனை புகுவிழா
+                Housewarming Ceremony
               </motion.h1>
             </motion.div>
 
@@ -131,7 +131,7 @@ const InvitationHero = () => {
               <div className="w-16 h-px bg-gradient-to-l from-transparent to-gold-500" />
             </motion.div>
 
-            {/* Invitation Message - Tamil - Centered on Mobile */}
+            {/* Invitation Message - English - Centered on Mobile */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -145,10 +145,8 @@ const InvitationHero = () => {
                 transition={{ duration: 0.8, delay: 2.7 }}
                 className="text-base md:text-lg lg:text-xl text-ivory-100 leading-relaxed md:leading-loose font-light space-y-2"
               >
-                <p className="mb-2">இறைவனின் திருவருளுடனும், பெரியோர்களின் ஆசியுடனும்,</p>
-                <p className="mb-2">எங்கள் புதிய இல்லத்தின் மங்களகரமான கிரகப்பிரவேச விழாவிற்கு,</p>
-                <p className="mb-2">தங்களையும் தங்கள் குடும்பத்தினரையும்</p>
-                <p className="mb-4">அன்புடன் அழைக்கிறோம்.</p>
+                <p className="mb-3 font-semibold">With the divine blessings of Almighty and the blessings of our elders,</p>
+                <p className="mb-4">We cordially invite you and your family to grace the auspicious occasion of our new home's housewarming ceremony.</p>
               </motion.div>
 
               {/* Second Paragraph */}
@@ -158,8 +156,8 @@ const InvitationHero = () => {
                 transition={{ duration: 0.8, delay: 3.5 }}
                 className="text-base md:text-lg lg:text-xl text-ivory-100 leading-relaxed md:leading-loose font-light space-y-2 pt-4"
               >
-                <p className="mb-2">தங்களின் வருகையும், வாழ்த்துகளும், ஆசியும்</p>
-                <p>எங்கள் இல்லத்தின் மகிழ்ச்சியை மேலும் சிறப்பாக்கும்.</p>
+                <p className="mb-2">Your presence, warm wishes, and blessings will make our celebration even more joyful and memorable.</p>
+                <p className="font-semibold">We look forward to welcoming you and your family!</p>
               </motion.div>
             </motion.div>
 
