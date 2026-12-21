@@ -89,8 +89,8 @@ const EventDetails = () => {
   }
 
   const TimeUnit = ({ value, label, hasChanged }: { value: number; label: string; hasChanged: boolean }) => (
-    <div className="relative flex flex-col items-center bg-gradient-to-br from-white via-gold-50/30 to-white backdrop-blur-sm rounded-2xl p-6 shadow-xl border-2 border-gold-300/40 min-w-[100px] md:min-w-[120px] overflow-hidden">
-      <div className="relative text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-2">
+    <div className="relative flex flex-col items-center bg-gradient-to-br from-white via-gold-50/30 to-white backdrop-blur-sm rounded-2xl p-3 md:p-6 shadow-xl border-2 border-gold-300/40 min-w-[70px] md:min-w-[120px] overflow-hidden">
+      <div className="relative text-2xl md:text-5xl lg:text-6xl font-serif font-bold mb-1 md:mb-2">
         {!isFirstRender && hasChanged ? (
           <motion.span
             key={value}
@@ -120,7 +120,7 @@ const EventDetails = () => {
           </span>
         )}
       </div>
-      <div className="relative text-sm md:text-base text-sage-700 uppercase tracking-wider font-semibold">
+      <div className="relative text-xs md:text-base text-sage-700 uppercase tracking-wider font-semibold">
         {label}
       </div>
     </div>
@@ -353,7 +353,7 @@ const EventDetails = () => {
 
           {!timeRemaining.hasStarted && (
             <>
-              <div className="flex flex-wrap justify-center gap-4 md:gap-6 mb-6">
+              <div className="flex flex-wrap justify-center gap-2 md:gap-6 mb-6">
                 <TimeUnit 
                   value={timeRemaining.days} 
                   label="Days" 
